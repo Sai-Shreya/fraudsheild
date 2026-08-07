@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
+﻿/* ── CSS Custom Properties ── */
 :root {
   --bg-dark: #07090e;
   --bg-card: rgba(15, 20, 32, 0.75);
@@ -7,18 +6,18 @@
   --bg-elevated: #111726;
   --border-color: rgba(255, 255, 255, 0.08);
   --border-active: rgba(99, 102, 241, 0.5);
-  
+
   --primary: #6366f1;
   --primary-glow: rgba(99, 102, 241, 0.3);
   --cyan-accent: #06b6d4;
   --emerald-accent: #10b981;
   --amber-accent: #f59e0b;
   --rose-accent: #f43f5e;
-  
+
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
-  
+
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -35,7 +34,7 @@ body {
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
-  background-image: 
+  background-image:
     radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
     radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
     linear-gradient(to bottom, rgba(7, 9, 14, 0.9), rgba(7, 9, 14, 0.98));
@@ -43,22 +42,12 @@ body {
 }
 
 /* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-dark);
-}
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
 
-/* Glassmorphism Styles */
+/* ── Glassmorphism ── */
 .glass-panel {
   background: var(--bg-card);
   backdrop-filter: blur(16px);
@@ -76,23 +65,7 @@ body {
   box-shadow: 0 0 25px rgba(99, 102, 241, 0.15);
 }
 
-.glass-input {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: var(--font-sans);
-  outline: none;
-  transition: all 0.2s ease;
-}
-
-.glass-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 12px var(--primary-glow);
-}
-
-/* Badges & Pills */
+/* ── Badges ── */
 .badge-danger {
   background: rgba(244, 63, 94, 0.15);
   color: #fda4af;
@@ -101,16 +74,7 @@ body {
   border-radius: 9999px;
   font-weight: 600;
   font-size: 0.75rem;
-}
-
-.badge-warning {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fde68a;
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  padding: 4px 10px;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.75rem;
+  display: inline-block;
 }
 
 .badge-success {
@@ -121,6 +85,7 @@ body {
   border-radius: 9999px;
   font-weight: 600;
   font-size: 0.75rem;
+  display: inline-block;
 }
 
 .badge-info {
@@ -131,31 +96,42 @@ body {
   border-radius: 9999px;
   font-weight: 600;
   font-size: 0.75rem;
+  display: inline-block;
 }
 
-/* Radar & Pulse Animations */
-@keyframes radar-sweep {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  display: inline-block;
 }
 
-.radar-spinner {
-  animation: radar-sweep 4s linear infinite;
-}
-
+/* ── Animations ── */
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 0.9; }
 }
+.glow-pulse { animation: pulse-glow 2s ease-in-out infinite; }
 
-.glow-pulse {
-  animation: pulse-glow 2s ease-in-out infinite;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn { animation: fadeIn 0.4s ease both; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
-/* Grid background pattern */
+/* ── Grid pattern ── */
 .bg-grid {
   background-size: 30px 30px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
